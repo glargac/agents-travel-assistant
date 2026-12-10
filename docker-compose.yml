@@ -1,0 +1,26 @@
+# Optional: only needed if you don't already have a Postgres container.
+services:
+  postgres:
+    image: postgres:16
+    container_name: travel-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: travel_assistant
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  phoenix:
+    image: arizephoenix/phoenix:latest
+    container_name: travel-phoenix
+    ports:
+      - "6006:6006"
+    volumes:
+      - phoenixdata:/mnt/data
+    environment:
+      PHOENIX_WORKING_DIR: /mnt/data
+      PHOENIX_ENABLE_AUTH: "false"  # local dev only; never expose this port publicly
+volumes:
+  pgdata:
+  phoenixdata:

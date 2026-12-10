@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Travel Planning Assistant</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main>
+<h1>✈️ Travel Planning Assistant</h1>
+<p class="sub">Multi-agent planner · LangGraph · MCP · Guardrails · Human review</p>
+<form id="plan"><textarea id="msg" rows="3" placeholder="e.g. 5 days in Lisbon from Madrid, mid budget, love food"></textarea>
+<button>Plan my trip</button></form>
+<section id="review" hidden>
+  <h2>Draft itinerary — your review</h2>
+  <pre id="draft"></pre>
+  <textarea id="feedback" rows="2" placeholder="Feedback (optional)"></textarea>
+  <button id="approve">Approve</button> <button id="revise" class="alt">Request changes</button>
+</section>
+<section id="result" hidden><h2>Final plan</h2><pre id="final"></pre></section>
+<section id="trace" hidden>
+  <h2>Behind the scenes</h2>
+  <p><b>Supervisor picked:</b> <span id="agents"></span></p>
+  <p class="sub" id="reasoning"></p>
+  <p class="sub" id="constraints"></p>
+  <details><summary>Flights</summary><pre id="flights"></pre></details>
+  <details><summary>Hotels</summary><pre id="hotels"></pre></details>
+  <details><summary>Weather</summary><pre id="weather"></pre></details>
+  <details><summary>Budget</summary><pre id="budget"></pre></details>
+  <p class="sub" id="calls"></p>
+</section>
+<section id="workflow">
+  <h2>Workflow</h2>
+  <p class="sub">Generated from the real LangGraph. Traces: <a id="phoenix" href="http://localhost:6006" target="_blank">Phoenix</a></p>
+  <div id="diagram" class="diagram">Loading…</div>
+</section>
+<p id="status"></p>
+</main><script type="module" src="/static/app.js"></script></body></html>
